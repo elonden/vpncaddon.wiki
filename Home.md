@@ -8,7 +8,8 @@ The vpncaddon script is a precursor to the vpnc-script basically meaning we tell
 Example of a startvpn script.
 
 ***
-###############
+```
+###############  
 ## Adding option to start VPN to corporate network
 
 
@@ -18,13 +19,13 @@ if [[ $enablevpn == y  ]]; then
 echo " Whats the username ? : "
 read -e -i administrator username
 
-    eval `openconnect --authenticate --authgroup=<_authgroup_> -u $username <_vpn access url_>`;
+    eval `openconnect --authenticate --authgroup=<authgroup> -u $username <vpn access url>`;
     [ -n $COOKIE ] && echo $COOKIE |
      sudo openconnect -b --cookie-on-stdin $HOST --servercert $FINGERPRINT -s **/etc/vpnc/vpncaddon.sh**
 fi
 
 ##############
-
+```
 ***
 
-The <authgroup> and <vpn access url> should be obtained via your network administrator.
+The `<authgroup>` and `<vpn access url>` should be obtained via your network administrator.
